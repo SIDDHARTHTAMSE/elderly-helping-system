@@ -9,6 +9,7 @@ if (!isset($_SESSION['user_id'])) {
 
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>Dashboard</title>
     <link rel="stylesheet" href="assets/css/style.css">
@@ -16,45 +17,127 @@ if (!isset($_SESSION['user_id'])) {
 
 <body>
 
-<div class="sidebar">
-    <h2>👴 Elderly Help</h2>
+    <!-- SIDEBAR -->
+    <div class="sidebar">
 
-    <a class="active" href="dashboard.php">🏠 Dashboard</a>
-    <a href="#help">🆘 Help Request</a>
-    <a href="#contact">📞 Emergency Contact</a>
-    <a href="admin.php">🛡️ Admin Panel</a>
-    <a href="api/logout.php">🚪 Logout</a>
-</div>
+        <h2>👴 Elderly Help</h2>
 
-<div class="main">
+        <a class="active" href="dashboard.php">🏠 Dashboard</a>
 
-    <h1>Welcome <?php echo $_SESSION['full_name']; ?> 👋</h1>
+        <a href="#" onclick="showHelpRequest()">🆘 Help Request</a>
 
-    <div class="card-container">
+        <a href="#" onclick="showEmergencyContact()">📞 Emergency Contact</a>
 
-        <div class="card">
-            <h3>Send Help Request</h3>
-            <form action="api/create_request.php" method="POST">
-                <input type="text" name="request_type" placeholder="Request Type" required>
-                <textarea name="description" placeholder="Describe issue"></textarea>
-                <button type="submit">Send</button>
-            </form>
+        <a href="admin.php">🛡️ Admin Panel</a>
+
+        <a href="api/logout.php">🚪 Logout</a>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <h1>
+            Welcome <?php echo $_SESSION['full_name']; ?> 👋
+        </h1>
+
+        <!-- CENTER IMAGE -->
+        <div id="homeImage" class="center-image">
+
+            <img src="assets/image/doctor.png" alt="Doctor Patient">
+
         </div>
 
-        <div class="card">
-            <h3>Add Emergency Contact</h3>
-            <form action="api/add_contact.php" method="POST">
-                <input type="text" name="contact_name" placeholder="Name" required>
-                <input type="text" name="relationship" placeholder="Relation" required>
-                <input type="text" name="phone_number" placeholder="Phone" required>
-                <input type="email" name="email" placeholder="Email">
-                <button type="submit">Save</button>
-            </form>
+        <!-- HELP REQUEST FORM -->
+        <div id="helpRequest" style="display:none;">
+
+            <div class="card">
+
+                <h3>🆘 Send Help Request</h3>
+
+                <form action="api/create_request.php" method="POST">
+
+                    <input type="text"
+                           name="request_type"
+                           placeholder="Request Type"
+                           required>
+
+                    <textarea name="description"
+                              placeholder="Describe your issue"></textarea>
+
+                    <button type="submit">
+                        Send Request
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- EMERGENCY CONTACT FORM -->
+        <div id="emergencyContact" style="display:none;">
+
+            <div class="card">
+
+                <h3>📞 Add Emergency Contact</h3>
+
+                <form action="api/add_contact.php" method="POST">
+
+                    <input type="text"
+                           name="contact_name"
+                           placeholder="Contact Name"
+                           required>
+
+                    <input type="text"
+                           name="relationship"
+                           placeholder="Relationship"
+                           required>
+
+                    <input type="text"
+                           name="phone_number"
+                           placeholder="Phone Number"
+                           required>
+
+                    <input type="email"
+                           name="email"
+                           placeholder="Email">
+
+                    <button type="submit">
+                        Save Contact
+                    </button>
+
+                </form>
+
+            </div>
+
         </div>
 
     </div>
 
-</div>
+    <!-- JAVASCRIPT -->
+    <script>
+
+        function showHelpRequest() {
+
+            document.getElementById("homeImage").style.display = "none";
+
+            document.getElementById("helpRequest").style.display = "flex";
+
+            document.getElementById("emergencyContact").style.display = "none";
+        }
+
+        function showEmergencyContact() {
+
+            document.getElementById("homeImage").style.display = "none";
+
+            document.getElementById("helpRequest").style.display = "none";
+
+            document.getElementById("emergencyContact").style.display = "flex";
+        }
+
+    </script>
 
 </body>
+
 </html>
