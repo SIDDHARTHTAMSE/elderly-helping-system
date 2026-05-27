@@ -13,65 +13,75 @@ include "config/db.php";
 
 <div class="main">
 
-<h1>Admin Panel 📊</h1>
+    <h1>🛡️ Admin Dashboard</h1>
 
-<hr>
+    <hr>
 
-<h2>📌 Help Requests</h2>
+    <!-- HELP REQUESTS CARD -->
+    <div class="card">
 
-<table border="1" width="100%" cellpadding="10">
-<tr>
-    <th>ID</th>
-    <th>User ID</th>
-    <th>Type</th>
-    <th>Description</th>
-    <th>Status</th>
-</tr>
+        <h2>📌 Help Requests</h2>
 
-<?php
-$result = $conn->query("SELECT * FROM help_requests");
+        <table border="1" width="100%" cellpadding="10">
+            <tr>
+                <th>ID</th>
+                <th>User ID</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Status</th>
+            </tr>
 
-while($row = $result->fetch_assoc()) {
-    echo "<tr>
-        <td>{$row['request_id']}</td>
-        <td>{$row['user_id']}</td>
-        <td>{$row['request_type']}</td>
-        <td>{$row['description']}</td>
-        <td>{$row['status']}</td>
-    </tr>";
-}
-?>
+            <?php
+            $result = $conn->query("SELECT * FROM help_requests");
 
-</table>
+            while($row = $result->fetch_assoc()) {
+                echo "<tr>
+                    <td>{$row['request_id']}</td>
+                    <td>{$row['user_id']}</td>
+                    <td>{$row['request_type']}</td>
+                    <td>{$row['description']}</td>
+                    <td>{$row['status']}</td>
+                </tr>";
+            }
+            ?>
 
-<hr>
+        </table>
 
-<h2>📞 Emergency Contacts</h2>
+    </div>
 
-<table border="1" width="100%" cellpadding="10">
-<tr>
-    <th>ID</th>
-    <th>User ID</th>
-    <th>Name</th>
-    <th>Relation</th>
-    <th>Phone</th>
-</tr>
+    <hr>
 
-<?php
-$result2 = $conn->query("SELECT * FROM emergency_contacts");
+    <!-- EMERGENCY CONTACTS CARD -->
+    <div class="card">
 
-while($row = $result2->fetch_assoc()) {
-    echo "<tr>
-        <td>{$row['contact_id']}</td>
-        <td>{$row['user_id']}</td>
-        <td>{$row['contact_name']}</td>
-        <td>{$row['relationship']}</td>
-        <td>{$row['phone_number']}</td>
-    </tr>";
-}
-?>
+        <h2>📞 Emergency Contacts</h2>
 
-</table>
+        <table border="1" width="100%" cellpadding="10">
+            <tr>
+                <th>ID</th>
+                <th>User ID</th>
+                <th>Name</th>
+                <th>Relation</th>
+                <th>Phone</th>
+            </tr>
+
+            <?php
+            $result2 = $conn->query("SELECT * FROM emergency_contacts");
+
+            while($row = $result2->fetch_assoc()) {
+                echo "<tr>
+                    <td>{$row['contact_id']}</td>
+                    <td>{$row['user_id']}</td>
+                    <td>{$row['contact_name']}</td>
+                    <td>{$row['relationship']}</td>
+                    <td>{$row['phone_number']}</td>
+                </tr>";
+            }
+            ?>
+
+        </table>
+
+    </div>
 
 </div>
 
