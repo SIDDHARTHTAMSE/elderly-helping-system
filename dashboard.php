@@ -17,12 +17,13 @@ if (!isset($_SESSION['user_id'])) {
 <body>
 
 <div class="sidebar">
-    <h2>Elderly Help</h2>
-    <a href="#">Dashboard</a>
-    <a href="#">Help Request</a>
-    <a href="#">Emergency Contact</a>
-    <a href="admin.php">Admin Panel</a>
-    <a href="api/logout.php">Logout</a>
+    <h2>👴 Elderly Help</h2>
+
+    <a class="active" href="dashboard.php">🏠 Dashboard</a>
+    <a href="#help">🆘 Help Request</a>
+    <a href="#contact">📞 Emergency Contact</a>
+    <a href="admin.php">🛡️ Admin Panel</a>
+    <a href="api/logout.php">🚪 Logout</a>
 </div>
 
 <div class="main">
