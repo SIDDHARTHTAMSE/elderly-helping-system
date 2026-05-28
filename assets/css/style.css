@@ -68,16 +68,20 @@ a:hover {
 
 .sidebar h2 {
     color: white;
-    text-align: center;
+    text-align: left;
+    padding-left: 20px;
 }
 
 .sidebar a {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
     color: white;
-    padding: 12px;
+    padding: 14px 20px;
     text-decoration: none;
     margin-top: 10px;
     transition: 0.3s;
+    text-align: left;
 }
 
 .sidebar a:hover {
