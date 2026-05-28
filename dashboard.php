@@ -41,13 +41,26 @@ if (!isset($_SESSION['user_id'])) {
             Welcome <?php echo $_SESSION['full_name']; ?> 👋
         </h1>
 
-        <!-- CENTER IMAGE -->
-        <div id="homeImage" class="center-image">
+<!-- IMAGE CONTAINER -->
+<div class="image-container">
 
-            <img src="assets/image/doctor.png" alt="Doctor Patient">
+    <!-- TOP RIGHT BUTTONS -->
+    <div class="top-bar">
 
-        </div>
+        <a href="login.html" class="top-btn">Login</a>
 
+        <a href="register.html" class="top-btn">Register</a>
+
+    </div>
+
+    <!-- CENTER IMAGE -->
+    <div id="homeImage" class="center-image">
+
+        <img src="assets/image/doctor.png" alt="Doctor Patient">
+
+    </div>
+
+</div>
         <!-- HELP REQUEST FORM -->
         <div id="helpRequest" style="display:none;">
 
