@@ -77,6 +77,10 @@ if (!isset($_SESSION['user_id'])) {
 
                     <textarea name="description"
                               placeholder="Describe your issue"></textarea>
+                    <input type="text"
+                        name="contact_number"
+                        placeholder="Emergency Contact Number"
+                        required>
 
                     <button type="submit">
                         Send Request
