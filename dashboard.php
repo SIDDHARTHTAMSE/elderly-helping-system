@@ -131,26 +131,29 @@ if (!isset($_SESSION['user_id'])) {
     <!-- JAVASCRIPT -->
     <script>
 
-        function showHelpRequest() {
+    function showHelpRequest() {
 
-            document.getElementById("homeImage").style.display = "none";
+        document.getElementById("homeImage").style.display = "none";
 
-            document.getElementById("helpRequest").style.display = "flex";
+        document.getElementById("helpRequest").style.display = "flex";
 
-            document.getElementById("emergencyContact").style.display = "none";
-        }
+        document.getElementById("emergencyContact").style.display = "none";
 
-        function showEmergencyContact() {
+        document.querySelector(".top-bar").style.display = "none";
+    }
 
-            document.getElementById("homeImage").style.display = "none";
+    function showEmergencyContact() {
 
-            document.getElementById("helpRequest").style.display = "none";
+        document.getElementById("homeImage").style.display = "none";
 
-            document.getElementById("emergencyContact").style.display = "flex";
-        }
+        document.getElementById("helpRequest").style.display = "none";
+
+        document.getElementById("emergencyContact").style.display = "flex";
+
+        document.querySelector(".top-bar").style.display = "none";
+    }
 
     </script>
-
 </body>
 
 </html>
