@@ -22,11 +22,11 @@ if (!isset($_SESSION['user_id'])) {
 
         <h2>👴 Elderly Help</h2>
 
-        <a class="active" href="dashboard.php">🏠 Dashboard</a>
+        <a id="dashboardBtn" href="dashboard.php">🏠 Dashboard</a>
 
-        <a href="#" onclick="showHelpRequest()">🆘 Help Request</a>
+        <a id="helpBtn" href="#" onclick="showHelpRequest()">🆘 Help Request</a>
 
-        <a href="#" onclick="showEmergencyContact()">📞 Emergency Contact</a>
+        <a id="emergencyBtn" href="#" onclick="showEmergencyContact()">📞 Emergency Contact</a>
 
         <a href="admin.php">🛡️ Admin Panel</a>
 
@@ -129,9 +129,22 @@ if (!isset($_SESSION['user_id'])) {
     </div>
 
     <!-- JAVASCRIPT -->
-    <script>
+<script>
+
+    function removeActive() {
+
+        document.getElementById("dashboardBtn").classList.remove("active");
+    
+        document.getElementById("helpBtn").classList.remove("active");
+
+        document.getElementById("emergencyBtn").classList.remove("active");
+    }
 
     function showHelpRequest() {
+
+        removeActive();
+
+        document.getElementById("helpBtn").classList.add("active");
 
         document.getElementById("homeImage").style.display = "none";
 
@@ -143,6 +156,10 @@ if (!isset($_SESSION['user_id'])) {
     }
 
     function showEmergencyContact() {
+
+        removeActive();
+
+        document.getElementById("emergencyBtn").classList.add("active");
 
         document.getElementById("homeImage").style.display = "none";
 
