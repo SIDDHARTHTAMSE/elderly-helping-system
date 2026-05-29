@@ -61,37 +61,37 @@ if (!isset($_SESSION['user_id'])) {
     </div>
 
 </div>
-        <!-- HELP REQUEST FORM -->
-        <div id="helpRequest" style="display:none;">
+<!-- HELP REQUEST FORM -->
+<div id="helpRequest" style="display:none;">
 
-            <div class="card">
+    <div class="card">
 
-                <h3>🆘 Send Help Request</h3>
+        <h3>🆘 Send Help Request</h3>
 
-                <form action="api/create_request.php" method="POST">
+        <form action="api/create_request.php" method="POST">
 
-                    <input type="text"
-                           name="request_type"
-                           placeholder="Request Type"
-                           required>
+            <input type="text"
+                   name="request_type"
+                   placeholder="Request Type"
+                   required>
 
-                    <textarea name="description"
-                              placeholder="Describe your issue"></textarea>
-                    <input type="text"
-                        name="contact_number"
-                        placeholder="Emergency Contact Number"
-                        required>
+            <textarea name="description"
+                      placeholder="Describe your issue"></textarea>
 
-                    <button type="submit">
-                        Send Request
-                    </button>
+            <input type="email"
+                   name="email"
+                   placeholder="Emergency Email"
+                   required>
 
-                </form>
+            <button type="submit">
+                Send Request
+            </button>
 
-            </div>
+        </form>
 
-        </div>
+    </div>
 
+</div>
         <!-- EMERGENCY CONTACT FORM -->
         <div id="emergencyContact" style="display:none;">
 
