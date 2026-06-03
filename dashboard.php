@@ -152,7 +152,7 @@ if (!isset($_SESSION['user_id'])) {
 
         document.getElementById("homeImage").style.display = "none";
 
-        document.getElementById("helpRequest").style.display = "flex";
+        document.getElementById("helpRequest").style.display = "block";
 
         document.getElementById("emergencyContact").style.display = "none";
 
@@ -169,7 +169,7 @@ if (!isset($_SESSION['user_id'])) {
 
         document.getElementById("helpRequest").style.display = "none";
 
-        document.getElementById("emergencyContact").style.display = "flex";
+        document.getElementById("emergencyContact").style.display = "block";
 
         document.querySelector(".top-bar").style.display = "none";
     }
