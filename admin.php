@@ -28,7 +28,7 @@ include "config/db.php";
                 <th>User ID</th>
                 <th>Type</th>
                 <th>Description</th>
-                <th>Status</th>
+                <th>Email</th>
             </tr>
 
             <?php
@@ -40,7 +40,7 @@ include "config/db.php";
                     <td>{$row['user_id']}</td>
                     <td>{$row['request_type']}</td>
                     <td>{$row['description']}</td>
-                    <td>{$row['status']}</td>
+                    <td>{$row['email']}</td>
                 </tr>";
             }
             ?>
@@ -63,6 +63,7 @@ include "config/db.php";
                 <th>Name</th>
                 <th>Relation</th>
                 <th>Phone</th>
+                <th>Email</th>
             </tr>
 
             <?php
@@ -75,6 +76,7 @@ include "config/db.php";
                     <td>{$row['contact_name']}</td>
                     <td>{$row['relationship']}</td>
                     <td>{$row['phone_number']}</td>
+                    <td>{$row['email']}</td>
                 </tr>";
             }
             ?>
